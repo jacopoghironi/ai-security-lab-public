@@ -140,7 +140,8 @@ resistance to prompt injection. No model is connected.
 ## Run and inspect
 
 The core remains standard-library Python. The HTTPS API and its tests now need
-the pinned dependencies. Python 3.12.16 on Windows was verified. From this folder:
+the pinned dependencies. Python 3.12.10 (python.org, per-user install) on Windows
+was verified on 10 December 2026: 146 tests passed. From this folder:
 
 ```text
 python -m venv .venv

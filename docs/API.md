@@ -35,7 +35,8 @@ reset are not public routes. No automatic slash redirects are enabled.
 
 ## Set up and run locally
 
-Verified interpreter: the project .venv, Python 3.12.16 on Windows. The earlier
+Verified interpreter: the project .venv, Python 3.12.10 on Windows (earlier
+increments used 3.12.16). The earlier
 core-only instructions use the standard library; HTTP/TLS/tests now need the
 pinned dependencies. From the project directory, on a machine with Python 3.12:
 

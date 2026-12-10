@@ -1,7 +1,14 @@
-# State - zero-cost model proposal, 8 December 2026
+# State - environment restored, 10 December 2026
 
 Origin: https://github.com/jacopoghironi/ai-security-lab.git
 PLAN.md is the ordered completed/remaining-work list. Update it at every task.
+
+Environment restored on 10 December 2026: the previous .venv pointed to an
+interpreter bundled with another desktop application that was removed by an
+update. A per-user CPython 3.12.10 from python.org now backs a .venv recreated
+from requirements.lock.txt (freeze identical to the lock, pip check clean).
+Complete suite: 146 passed, 0 failed, 0 skipped (144 application tests plus
+the 2 evaluation-input checks). No code, data or database change was needed.
 
 Completed: authorization, six-user/18-document dataset, direct reads, SQLite,
 local authentication/sessions, lexical search, local HTTPS FastAPI and now the
@@ -43,14 +50,15 @@ immutable/minimal context, fresh instances, mid-generation session/document
 changes and HTTP 401/409/422/502/503 mapping. Earlier HTTP matrix and live TLS
 verification still pass. The temporary HTTPS listener is stopped after tests.
 
-Python 3.12.16 on Windows in .venv; pinned dependencies unchanged. Canonical
+Python 3.12.10 (per-user install) on Windows in .venv; pinned dependencies unchanged. Canonical
 SQLite schema 2 still has 6 users/18 synthetic documents, no credentials or
 sessions. No canonical password/certificate was set, no OS trust changed, and
 no server remains running. Real user-operated provisioning/login remains to be
 demonstrated.
 
-GitHub push through increment 8 was verified at 5b51a81. Increments 9/10 remain
-local until a push is verified; current manifests record the exact commits.
+The private GitHub repository was verified at f35eb5f (increments 1-10) by a
+remote check on 10 December. A cleaned public snapshot is published separately
+as ai-security-lab-public; later local commits are pushed only when verified.
 
 ## Limits and next step
 
