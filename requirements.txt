@@ -1,0 +1,7 @@
+# Direct dependencies tested on Windows / Python 3.12.
+# requirements.lock.txt pins the complete tested runtime + test environment.
+fastapi==0.165.2
+uvicorn==0.56.0
+cryptography==51.0.1
+httpx==0.29.0
+httpx2==2.18.1

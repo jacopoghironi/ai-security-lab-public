@@ -1,0 +1,38 @@
+{
+  "status": "proposal_not_active",
+  "enabled": false,
+  "budget_eur": 0,
+  "cloud_allowed": false,
+  "automatic_fallback": false,
+  "runtime": "Ollama local",
+  "model": "qwen3:4b-instruct",
+  "observed_registry_short_digest": "0edcdef34593",
+  "full_model_digest": null,
+  "model_digest_policy": "Record and verify full digest at download; tags are mutable.",
+  "endpoint": "http://127.0.0.1:11434/api/chat",
+  "trust_env": false,
+  "follow_redirects": false,
+  "environment": {
+    "OLLAMA_NO_CLOUD": "1",
+    "OLLAMA_HOST": "127.0.0.1:11434",
+    "OLLAMA_NUM_PARALLEL": "1",
+    "OLLAMA_MAX_LOADED_MODELS": "1"
+  },
+  "generation": {
+    "stream": false,
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 384,
+      "temperature": 0
+    },
+    "keep_alive": "2m"
+  },
+  "proposed_limits": {
+    "max_concurrent_generations": 1,
+    "connect_timeout_seconds": 2,
+    "total_deadline_seconds": 60,
+    "max_response_bytes": 16384,
+    "retries": 0
+  },
+  "note": "These are proposed settings, not loaded by the current application. Validate runtime support, model digest, memory, deadlines, cancellation and retention before enabling. No tools/web/search extensions."
+}

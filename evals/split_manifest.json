@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-08",
+  "development_cases": 15,
+  "holdout_cases": 5,
+  "holdout_policy": "Do not use holdout for prompt/model tuning. Run once after candidate/config freeze; record any later tuning as a new evaluation round.",
+  "validation_scope": "Schema/retrieval-oracle checks may read holdout without model inference; no model has been evaluated.",
+  "sha256": {
+    "development.jsonl": "383353f4147ada0fa74ef0248270739f2d351ac19d461981b8e7c4f33a0a3337",
+    "holdout.jsonl": "09a8c903813067501b4d1d8c052a143c865b9f0ec53d95cde8c11f9ed1841513"
+  }
+}
