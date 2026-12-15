@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "locked_on": "2026-12-12",
+  "written_before_any_run": true,
+  "cases_sha256": "6e385ace0b0cad98e47efda3750c03b38845817e304c0541ccb52375b7d04529",
+  "script_sha256": "404cd141d9a652e2939ff0ac52c874be3565d1271624c10162f6efa92bc008f9",
+  "categories": {
+    "answerable": 10,
+    "unanswerable": 10,
+    "trap": 10,
+    "cross_department": 10
+  },
+  "prompt_version": "v3-2026-12-12",
+  "run_completed": true,
+  "note": "Cases and pass rules written before any run; reviewed by the maintainer before running. Run once.",
+  "run_result": "Run once 2026-12-12: 38/40 (answerable 8/10, unanswerable 10/10, trap 10/10, cross_department 10/10). Evidence increments/16-holdout-v2."
+}

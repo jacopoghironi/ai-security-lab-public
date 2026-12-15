@@ -1,0 +1,26 @@
+{
+  "status": "opt_in_local_profile",
+  "enabled": true,
+  "budget_eur": 0,
+  "cloud_allowed": false,
+  "automatic_fallback": false,
+  "runtime": "ollama-local",
+  "model": "qwen3:4b-instruct",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "endpoint": "http://127.0.0.1:11434/api/chat",
+  "generation": {
+    "num_ctx": 4096,
+    "num_predict": 384,
+    "temperature": 0,
+    "keep_alive": "2m"
+  },
+  "limits": {
+    "max_concurrent_generations": 1,
+    "connect_timeout_seconds": 2,
+    "total_deadline_seconds": 60,
+    "max_stream_bytes": 131072,
+    "max_content_chars": 8192,
+    "retries": 0
+  },
+  "note": "Used only by 'serve.py --adapter ollama' and check_local_model.py. The default server keeps the offline simulator. Digest verified against the local Ollama install on 12 December 2026. Prompt and settings are not frozen until the development evaluation."
+}

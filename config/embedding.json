@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "budget_eur": 0,
+  "cloud_allowed": false,
+  "model": "nomic-embed-text",
+  "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "endpoint": "http://127.0.0.1:11434/api/embed",
+  "timeout_seconds": 30,
+  "query_prefix": "search_query: ",
+  "document_prefix": "search_document: ",
+  "note": "Local embedding model for meaning-based search (software v7). Pulled from the Ollama library on 13 December 2026 after the maintainer agreed to try it; 274 MB, Apache-2.0 licence. Used only with the local model profile."
+}

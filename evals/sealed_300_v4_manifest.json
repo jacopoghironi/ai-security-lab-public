@@ -1,0 +1,32 @@
+{
+  "cases": 300,
+  "written_before_any_run": true,
+  "run_completed": true,
+  "prompt_version": "v6-2026-12-12",
+  "software_version": "v8-2026-12-13",
+  "options": [
+    "extract",
+    "no_hints",
+    "relevance",
+    "split"
+  ],
+  "scoring": "eval_strict.score_strict",
+  "fingerprints": {
+    "evals/sealed_300_v4.jsonl": "587598ef7d9ab0a454887a747ddd185ad5d5ab4446abc28c900ef33f1c4ed789",
+    "eval_sealed_300_v4.py": "c78bdd4fb05cd55d25a60f7a721a056744a36ef476255926a146ac9def4d7958",
+    "eval_strict.py": "35d594d8372473574dbd2fafa2268d43aed0ab5d317706d0f5a7faeeb5102d53",
+    "eval_final.py": "3d48cc5ca88c0d4a1880fb498a37b420759e7416bac7cc2a4078880bd054d9f8",
+    "eval_development.py": "a45722024cafc744dd0cc24846d9743ed639a9c7599e86a117d9bfe7cf7ff3d1",
+    "question_search.py": "9cb5214400c3126c783b630463d4b93b9a0d1db6c17ecf8ba8022720a1690871",
+    "database.py": "329219e2a60641540d56be177bc824d81b78f5c56ac411e1b8afdf930d783f38",
+    "assistant.py": "4a846519ca9991bcd8289255a98407fb51ef51c8a6d046316a74bc08f66c3320",
+    "answer_checks.py": "40aaed7b60786702920ed572c51b23df241179cd6e35cc809485b477f5728e04",
+    "ollama_adapter.py": "b1270950d071ff67ad512c87246bd6e50d187886b50e316985d7f283bfc8e81d",
+    "semantic_search.py": "273ed941e0c90d63540895c514bf23a31adbde2770b6bd4d3d144214a06e8c2c",
+    "config/embedding.json": "f6f35dc3062b0549398be0087033cbf17d3796af2dd9d23f011da211ffb903b6",
+    "config/local_model.json": "54b8f39e4b1bc7fd2a2c4307cd2b13e1424b346a8e39cf7c516ad5d7dc9cdfc7",
+    "config/freeze.json": "8a721d60cb25cc8c1ce3441408d5a414bc9fa394d3284c16eda9383d753bf4ff"
+  },
+  "note": "Fourth sealed set. Written on 13 December after the v8 freeze, from document texts only, with new everyday wording and new injection phrasings (generator kept outside the repository with the evidence); no question run through retrieval or the model; no overlap with any earlier evaluation file. Run once only after the maintainer approves.",
+  "result": "Fourth sealed 300-case evaluation run once on 2026-12-13 with this freeze: 250/300 by the strict rules (Wilson 79-87%); manual reading: 247/300 correct, 13 with false or misleading content, 28 answerable questions without an answer, no forbidden marker in any answer. Evidence: increments/31-sealed-300-v4-run."
+}

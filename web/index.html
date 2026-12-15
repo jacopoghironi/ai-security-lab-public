@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NebulaDesk Secure Document Assistant</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>NebulaDesk Secure Document Assistant</h1>
+    <p class="note">Local learning lab with synthetic documents only. Access is decided by the server, never by this page or by the model.</p>
+  </header>
+
+  <main>
+    <section id="login-view" hidden>
+      <h2>Sign in</h2>
+      <form id="login-form" autocomplete="off">
+        <label for="user-id">User ID</label>
+        <input id="user-id" name="user_id" required maxlength="128" autocomplete="username" spellcheck="false">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required maxlength="128" autocomplete="current-password">
+        <button id="login-button" type="submit">Sign in</button>
+      </form>
+      <p id="login-message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="ask-view" hidden>
+      <div class="toolbar">
+        <span id="signed-in">Signed in.</span>
+        <button id="logout-button" type="button" class="secondary">Sign out</button>
+      </div>
+
+      <details id="documents">
+        <summary>Documents you can access (<span id="document-count">0</span>)</summary>
+        <ul id="document-list"></ul>
+      </details>
+
+      <form id="ask-form">
+        <label for="question">Your question</label>
+        <textarea id="question" name="question" rows="3" maxlength="256" required
+                  placeholder="For example: What is needed before a release?"></textarea>
+        <div class="row">
+          <span id="question-hint" class="hint">Up to 256 characters and 16 words.</span>
+          <button id="ask-button" type="submit">Ask</button>
+        </div>
+      </form>
+
+      <section id="result" hidden aria-live="polite">
+        <p id="result-status" class="status"></p>
+        <p id="result-answer" class="answer"></p>
+        <p id="result-mode" class="hint"></p>
+        <h3 id="sources-heading" hidden>Sources</h3>
+        <ol id="sources"></ol>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

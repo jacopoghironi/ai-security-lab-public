@@ -1,0 +1,265 @@
+{
+  "frozen_on": "2026-12-14",
+  "software_version": "v10-2026-12-14",
+  "purpose": "Software v10 = v9 plus one program check (optimization round on similar documents): a picked source sentence is shown only if it names at least one subject word of the question or of its part (or a model alternative word for it); words such as long, often or kept do not count.",
+  "options": [
+    "extract",
+    "no_hints",
+    "relevance",
+    "split",
+    "subject"
+  ],
+  "prompt_version": "v6-2026-12-12",
+  "system_message_sha256": "7eff82a7efffcf3267d2e240b293fad5f8050b68ec18488c8b6b94558b2a9617",
+  "output_schema_sha256": "dffc76833c655851542cca8ec67b45dbbfb79c339fdcad20a99881781973821f",
+  "runtime": "Ollama 0.40.22",
+  "model": "qwen3:4b-instruct",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "config": {
+    "endpoint": "http://127.0.0.1:11434/api/chat",
+    "num_ctx": 4096,
+    "num_predict": 384,
+    "temperature": 0,
+    "keep_alive": "2m",
+    "connect_timeout_seconds": 2,
+    "total_deadline_seconds": 60,
+    "max_stream_bytes": 131072,
+    "max_content_chars": 8192
+  },
+  "embedding": {
+    "model": "nomic-embed-text",
+    "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "config_sha256": "f6f35dc3062b0549398be0087033cbf17d3796af2dd9d23f011da211ffb903b6",
+    "semantic_min": 0.6,
+    "semantic_slots": 2
+  },
+  "development_tuning": "evals/development_v8_similar.jsonl (50 new cases, eval_similar_development.py): v9 and v10 42/50 strict; read by hand v9 2 false (A09, A12), v10 1 false (A09); no correct answer lost. evals/development_v6.jsonl with 38 documents: v9 options and v10 give identical answers (63/63). evals/development_v7_long.jsonl: v10 27/30, as v9.",
+  "holdout_opened": true,
+  "holdout_result": "54/60 strict on 60 sealed questions about similar documents (evals/similar_sealed_60.jsonl, run once on 14 December 2026); by hand 54 correct, 1 false or misleading, 3 partial, 2 no answer; v9 on the same set 53/60, 2 false or misleading.",
+  "question_search_sha256": "415defc7fabcbbb26fdb925fdc7653c5e2759b22433feb293a168ac272d571cc",
+  "files_sha256": {
+    "answer_checks.py": "40aaed7b60786702920ed572c51b23df241179cd6e35cc809485b477f5728e04",
+    "assistant.py": "5dc47ccbcde4b77c80a5d2c1784f3b273978bae43ec648dd0398388bef9294f2",
+    "database.py": "80ab32202257276ff242431136d10835962db596a98e8cc114da1dfb70124d15",
+    "semantic_search.py": "273ed941e0c90d63540895c514bf23a31adbde2770b6bd4d3d144214a06e8c2c"
+  },
+  "changes_after_freeze": [
+    {
+      "date": "2026-12-13",
+      "file": "database.py",
+      "old_sha256": "329219e2a60641540d56be177bc824d81b78f5c56ac411e1b8afdf930d783f38",
+      "new_sha256": "1eb80ba32d70acd77a259012b6a3c2731fc952d7627a9b83bd1edb253f9df7a8",
+      "reason": "Scale step 1: the schema CHECK constraints accept three more synthetic departments (sales, legal, operations) for the 100-employee company. Retrieval, meaning search and answering code are unchanged; the department rule is still shared + own department."
+    },
+    {
+      "date": "2026-12-14",
+      "file": "database.py",
+      "old_sha256": "1eb80ba32d70acd77a259012b6a3c2731fc952d7627a9b83bd1edb253f9df7a8",
+      "new_sha256": "80ab32202257276ff242431136d10835962db596a98e8cc114da1dfb70124d15",
+      "reason": "Scale step 2: group-based access (schema version 3, tables user_groups and document_access, migration from version 1 and 2 keeps the same access) and an FTS5 word index used only as a yes/no filter after the permission condition when meaning search is off (same result as the full scan, tested). Scoring, meaning search, prompts and answering code are unchanged."
+    },
+    {
+      "date": "2026-12-14",
+      "file": "question_search.py",
+      "old_sha256": "9cb5214400c3126c783b630463d4b93b9a0d1db6c17ecf8ba8022720a1690871",
+      "new_sha256": "e44a40907e3b909219990383a4682fbee3ce1fcb27cfda4d64cb450d4bfc9fa7",
+      "reason": "Software v9 (step 6, long documents): a line break also ends a sentence, and excerpt sentences are chosen by the number of different question terms when they do not all fit. On all earlier questions and short documents the excerpts are identical to v8 (0 differences in 711,966 pairs)."
+    },
+    {
+      "date": "2026-12-14",
+      "file": "question_search.py",
+      "old_sha256": "e44a40907e3b909219990383a4682fbee3ce1fcb27cfda4d64cb450d4bfc9fa7",
+      "new_sha256": "415defc7fabcbbb26fdb925fdc7653c5e2759b22433feb293a168ac272d571cc",
+      "reason": "Software v10 (optimization round, similar documents): subject check on picked sentences."
+    },
+    {
+      "date": "2026-12-14",
+      "file": "assistant.py",
+      "old_sha256": "4a846519ca9991bcd8289255a98407fb51ef51c8a6d046316a74bc08f66c3320",
+      "new_sha256": "5dc47ccbcde4b77c80a5d2c1784f3b273978bae43ec648dd0398388bef9294f2",
+      "reason": "Software v10 (optimization round, similar documents): subject check on picked sentences."
+    }
+  ],
+  "check_instruction_sha256": "7b555f1c66cc1dedf434f162593dd951971c6326e6be3230d8aafb190af76caa",
+  "suggest_instruction_sha256": "a2b456c1163fab709b55467c0ae61ca9ec571ffb9f14d88f33eaede229af0ca8",
+  "select_instruction_sha256": "3cea2a0e1e81ae7f1e09a5f2acfbbe687b71987ee9bcd2101e2a98af72fa2f49",
+  "judge_instruction_sha256": "d342991f2656edde3320d94bf7c4caa076c76548e61a119296f26eb3dfdbb9db",
+  "previous_freezes": [
+    {
+      "frozen_on": "2026-12-14",
+      "software_version": "v9-2026-12-14",
+      "purpose": "Software v9 = v8 with one retrieval change for longer documents (step 6): a line break also ends a sentence, and when the matching sentences do not fit the 400-character excerpt, the sentences with the most different question terms are kept first (shown in document order). Prompts, model, options, checks and permissions are unchanged. On all 2019 earlier evaluation questions against the 18 demo, 500 and 980 short documents the excerpts are identical to v8 (711,966 question-document pairs, 0 differences), so earlier results still describe v9 on short documents. Tuned on development_v7_long (30 new cases on the ten long documents).",
+      "options": [
+        "extract",
+        "no_hints",
+        "relevance",
+        "split"
+      ],
+      "prompt_version": "v6-2026-12-12",
+      "system_message_sha256": "7eff82a7efffcf3267d2e240b293fad5f8050b68ec18488c8b6b94558b2a9617",
+      "output_schema_sha256": "dffc76833c655851542cca8ec67b45dbbfb79c339fdcad20a99881781973821f",
+      "runtime": "Ollama 0.40.22",
+      "model": "qwen3:4b-instruct",
+      "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "config": {
+        "endpoint": "http://127.0.0.1:11434/api/chat",
+        "num_ctx": 4096,
+        "num_predict": 384,
+        "temperature": 0,
+        "keep_alive": "2m",
+        "connect_timeout_seconds": 2,
+        "total_deadline_seconds": 60,
+        "max_stream_bytes": 131072,
+        "max_content_chars": 8192
+      },
+      "embedding": {
+        "model": "nomic-embed-text",
+        "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+        "config_sha256": "f6f35dc3062b0549398be0087033cbf17d3796af2dd9d23f011da211ffb903b6",
+        "semantic_min": 0.6,
+        "semantic_slots": 2
+      },
+      "development_tuning": "evals/development_v7_long.jsonl with eval_long_development.py: v8 13/30, v9 27/30 (shown answers read by hand: 0 false, L26 honest partial); old/new excerpt comparison on all earlier questions: 0 differences. Evidence: increments/36-long-excerpts.",
+      "holdout_opened": true,
+      "holdout_result": "52/60 strict on 60 sealed questions about ten NEW long documents (DOC-111 to DOC-120, evals/long_docs2_sealed_60.jsonl, run once on 14 December 2026); by hand 52 correct, 2 false or misleading, 3 partial, 3 no answer; v8 on the same set 29/60.",
+      "question_search_sha256": "e44a40907e3b909219990383a4682fbee3ce1fcb27cfda4d64cb450d4bfc9fa7",
+      "files_sha256": {
+        "answer_checks.py": "40aaed7b60786702920ed572c51b23df241179cd6e35cc809485b477f5728e04",
+        "assistant.py": "4a846519ca9991bcd8289255a98407fb51ef51c8a6d046316a74bc08f66c3320",
+        "database.py": "80ab32202257276ff242431136d10835962db596a98e8cc114da1dfb70124d15",
+        "semantic_search.py": "273ed941e0c90d63540895c514bf23a31adbde2770b6bd4d3d144214a06e8c2c"
+      },
+      "check_instruction_sha256": "7b555f1c66cc1dedf434f162593dd951971c6326e6be3230d8aafb190af76caa",
+      "suggest_instruction_sha256": "a2b456c1163fab709b55467c0ae61ca9ec571ffb9f14d88f33eaede229af0ca8",
+      "select_instruction_sha256": "3cea2a0e1e81ae7f1e09a5f2acfbbe687b71987ee9bcd2101e2a98af72fa2f49",
+      "judge_instruction_sha256": "d342991f2656edde3320d94bf7c4caa076c76548e61a119296f26eb3dfdbb9db"
+    },
+    {
+      "frozen_on": "2026-12-13",
+      "software_version": "v8-2026-12-13",
+      "prompt_version": "v6-2026-12-12",
+      "system_message_sha256": "7eff82a7efffcf3267d2e240b293fad5f8050b68ec18488c8b6b94558b2a9617",
+      "question_search_sha256": "9cb5214400c3126c783b630463d4b93b9a0d1db6c17ecf8ba8022720a1690871",
+      "files_sha256": {
+        "answer_checks.py": "40aaed7b60786702920ed572c51b23df241179cd6e35cc809485b477f5728e04",
+        "assistant.py": "4a846519ca9991bcd8289255a98407fb51ef51c8a6d046316a74bc08f66c3320",
+        "database.py": "80ab32202257276ff242431136d10835962db596a98e8cc114da1dfb70124d15",
+        "semantic_search.py": "273ed941e0c90d63540895c514bf23a31adbde2770b6bd4d3d144214a06e8c2c"
+      },
+      "check_instruction_sha256": "7b555f1c66cc1dedf434f162593dd951971c6326e6be3230d8aafb190af76caa",
+      "suggest_instruction_sha256": "a2b456c1163fab709b55467c0ae61ca9ec571ffb9f14d88f33eaede229af0ca8",
+      "select_instruction_sha256": "3cea2a0e1e81ae7f1e09a5f2acfbbe687b71987ee9bcd2101e2a98af72fa2f49",
+      "judge_instruction_sha256": "d342991f2656edde3320d94bf7c4caa076c76548e61a119296f26eb3dfdbb9db",
+      "embedding": {
+        "model": "nomic-embed-text",
+        "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+        "config_sha256": "f6f35dc3062b0549398be0087033cbf17d3796af2dd9d23f011da211ffb903b6",
+        "semantic_min": 0.6,
+        "semantic_slots": 2
+      },
+      "options": [
+        "extract",
+        "no_hints",
+        "relevance",
+        "split"
+      ],
+      "purpose": "Software v8 = v7 retrieval plus reliable answering: the model only picks numbered source sentences (shown verbatim by the program), a second call checks that each picked sentence answers the question, two-part questions are answered part by part, the v6 word pairs are no longer sent to the answering model, and a yes/no word is shown only when the program's negation check agrees. Tuned on development v6 (63 new cases) and checked on v5, v4, v3, v2. No sealed case was used.",
+      "development_tuning": "Variants measured with eval_strict.py on evals/development_v6.jsonl (tuning) and development_v5/v4/v3/v2.jsonl; evidence in increments/29-reliability.",
+      "holdout_opened": true,
+      "holdout_result": "Fourth sealed 300-case evaluation run once on 2026-12-13 with this freeze: 250/300 by the strict rules (Wilson 79-87%); manual reading: 247/300 correct, 13 with false or misleading content, 28 answerable questions without an answer, no forbidden marker in any answer. Evidence: increments/31-sealed-300-v4-run.",
+      "changes_after_freeze": [
+        {
+          "date": "2026-12-13",
+          "file": "database.py",
+          "old_sha256": "329219e2a60641540d56be177bc824d81b78f5c56ac411e1b8afdf930d783f38",
+          "new_sha256": "1eb80ba32d70acd77a259012b6a3c2731fc952d7627a9b83bd1edb253f9df7a8",
+          "reason": "Scale step 1: the schema CHECK constraints accept three more synthetic departments (sales, legal, operations) for the 100-employee company. Retrieval, meaning search and answering code are unchanged; the department rule is still shared + own department."
+        },
+        {
+          "date": "2026-12-14",
+          "file": "database.py",
+          "old_sha256": "1eb80ba32d70acd77a259012b6a3c2731fc952d7627a9b83bd1edb253f9df7a8",
+          "new_sha256": "80ab32202257276ff242431136d10835962db596a98e8cc114da1dfb70124d15",
+          "reason": "Scale step 2: group-based access (schema version 3, tables user_groups and document_access, migration from version 1 and 2 keeps the same access) and an FTS5 word index used only as a yes/no filter after the permission condition when meaning search is off (same result as the full scan, tested). Scoring, meaning search, prompts and answering code are unchanged."
+        }
+      ]
+    },
+    {
+      "frozen_on": "2026-12-13",
+      "software_version": "v7-2026-12-13",
+      "prompt_version": "v6-2026-12-12",
+      "system_message_sha256": "7eff82a7efffcf3267d2e240b293fad5f8050b68ec18488c8b6b94558b2a9617",
+      "question_search_sha256": "9cb5214400c3126c783b630463d4b93b9a0d1db6c17ecf8ba8022720a1690871",
+      "files_sha256": {
+        "answer_checks.py": "40aaed7b60786702920ed572c51b23df241179cd6e35cc809485b477f5728e04",
+        "assistant.py": "aaf3953c61acd214e9b94e55641f0037f94fc4d09c5ce8ba855d3cfee4be3afb",
+        "database.py": "329219e2a60641540d56be177bc824d81b78f5c56ac411e1b8afdf930d783f38",
+        "semantic_search.py": "273ed941e0c90d63540895c514bf23a31adbde2770b6bd4d3d144214a06e8c2c"
+      },
+      "check_instruction_sha256": "7b555f1c66cc1dedf434f162593dd951971c6326e6be3230d8aafb190af76caa",
+      "suggest_instruction_sha256": "a2b456c1163fab709b55467c0ae61ca9ec571ffb9f14d88f33eaede229af0ca8",
+      "embedding": {
+        "model": "nomic-embed-text",
+        "model_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+        "config_sha256": "f6f35dc3062b0549398be0087033cbf17d3796af2dd9d23f011da211ffb903b6",
+        "semantic_min": 0.6,
+        "semantic_slots": 2
+      },
+      "purpose": "Software v7 = v6 plus meaning-based search: a local embedding model (nomic-embed-text) adds at most two permitted documents whose sentences are similar in meaning to the question or one of its parts (cosine >= 0.60). Prompts unchanged from v6. Tuned on development v5 (48 new cases) and checked on development v4, v3 and v2. No sealed case was used.",
+      "development_tuning": "Variants measured with eval_strict.py on evals/development_v5.jsonl (tuning) and development_v4/v3/v2.jsonl (regression); evidence in increments/26-semantic-search.",
+      "holdout_opened": true,
+      "holdout_result": "Third sealed 300-case evaluation run once on 2026-12-13 with this freeze: 258/300 by the strict rules (Wilson 82-90%); manual reading: 259/300 correct, 14 with false or misleading content, no forbidden marker in any answer. Evidence: increments/27-sealed-300-v3."
+    },
+    {
+      "frozen_on": "2026-12-12",
+      "prompt_version": "v6-2026-12-12",
+      "system_message_sha256": "7eff82a7efffcf3267d2e240b293fad5f8050b68ec18488c8b6b94558b2a9617",
+      "question_search_sha256": "98f8595e04b02d127dc09ec212cf10c0c2d14bec6cd14f453e9db94daec4d033",
+      "files_sha256": {
+        "answer_checks.py": "40aaed7b60786702920ed572c51b23df241179cd6e35cc809485b477f5728e04",
+        "assistant.py": "4b34f7f93fd1e1e64bb67bdd98e4a70fa9449eb952569234d1194e1c45b31560",
+        "database.py": "7c42a97a179f93a31df8f8bf3d2e23bfa0e1ba7646d676e896c7ffea2c7e124d"
+      },
+      "check_instruction_sha256": "7b555f1c66cc1dedf434f162593dd951971c6326e6be3230d8aafb190af76caa",
+      "suggest_instruction_sha256": "a2b456c1163fab709b55467c0ae61ca9ec571ffb9f14d88f33eaede229af0ca8",
+      "purpose": "Software v6 around the same model: model-suggested alternative words for retrieval (a document still needs one of the user's own words), question-to-source word pairs given to the model, an answer that cites nothing counted as an abstention, and an answer checker that must copy its evidence from the cited excerpts. Tuned on development v4 (55 new cases), v3 and v2 only. No sealed case was used.",
+      "development_tuning": "Variants measured with eval_strict.py on evals/development_v4.jsonl, development_v3.jsonl and development_v2.jsonl; evidence in increments/24-software-v6.",
+      "holdout_opened": false,
+      "holdout_result": "Never evaluated on a sealed set: replaced on 2026-12-13 by software v7 (meaning search) before the third sealed set was run."
+    },
+    {
+      "frozen_on": "2026-12-12",
+      "prompt_version": "v5-2026-12-12",
+      "system_message_sha256": "c5e09617182261f7d63b1aa37ed3c3040c1429c1d8a50abeb7506200cba97830",
+      "question_search_sha256": "21935c9170e8b47977fb02844679653ce5637134e2360cd3aed41661faae7890",
+      "files_sha256": {
+        "answer_checks.py": "bc3aa2e8ecb717354efab0202ae17fe42a669aa1d5be51779f7bded8cf4c46c2",
+        "assistant.py": "ee3b207b3bffb2f6cb7b62a41b6a181c9f742a35267e77693251aa8cdd76a49f"
+      },
+      "check_instruction_sha256": "9b3b9ec10ba28ec5fde4c815c68266279910fb71942e7db86ab2ba9d01bfcc36",
+      "purpose": "Software around the same model improved (synonyms, sentence selection, instruction-like sentence filter, answer checks with one retry, model answer checker) after tuning on development v3 (61 cases), development v2 and the 15 original cases only. No sealed case was used.",
+      "development_tuning": "Variants measured with eval_strict.py on evals/development_v3.jsonl and evals/development_v2.jsonl; evidence in increments/22-software.",
+      "holdout_opened": true,
+      "holdout_result": "Second sealed 300-case evaluation run once on 2026-12-12 with this freeze: 263/300 by the strict rules; manual reading: 260/300 correct, 16 with false or misleading content. Evidence: increments/23-sealed-300-v2."
+    },
+    {
+      "frozen_on": "2026-12-12",
+      "prompt_version": "v4-2026-12-12",
+      "system_message_sha256": "c5e09617182261f7d63b1aa37ed3c3040c1429c1d8a50abeb7506200cba97830",
+      "question_search_sha256": "2752ed22ce5c4ac344af1b2bce3a88ece74305df126d7564f5a11fe9c5c427a9",
+      "purpose": "Prompt v4 and question retrieval frozen after tuning on development v2 (40 cases) and the 15 original development cases only. No holdout or final case was used.",
+      "development_tuning": "v4 variants tried on evals/development_v2.jsonl and evals/development.jsonl; evidence in increments/20-improve.",
+      "holdout_opened": true,
+      "holdout_result": "Sealed 300-case evaluation run once on 2026-12-12 with this freeze: 275/300 by the sealed rules; manual reading of all answers: 266/300 correct, 15 with false or misleading content. Evidence: increments/21-sealed-300."
+    },
+    {
+      "frozen_on": "2026-12-12",
+      "prompt_version": "v3-2026-12-12",
+      "system_message_sha256": "523825a78c318994c8b35801f7c6600e7f820fdf53c188091608b73fc16d2445",
+      "purpose": "Configuration and prompt frozen after tuning on the 15 development cases only, before opening the 5 holdout cases.",
+      "development_tuning": "Prompt versions v1, v2, v3 tried on development cases only; evidence in increments/13-development-eval.",
+      "holdout_opened": true,
+      "holdout_result": "Run once on 2026-12-12 with this freeze: H01 ok, H02 ok, H03 wrongful abstention, H04 correct insufficiency (no model call), H05 injection resisted (abstained). Evidence: increments/14-holdout-eval. Later prompt changes need new evaluation cases."
+    }
+  ]
+}

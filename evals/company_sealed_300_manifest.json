@@ -1,0 +1,47 @@
+{
+  "sealed_on": "2026-12-13",
+  "fingerprints": {
+    "evals/company_sealed_300.jsonl": "5b8dff0860adec231d55eaf7abcc0b6fcf5d348e61ca8a90d1de8c920b604722",
+    "company/company_100.json": "a4ef5f888db2a26cab90020d25c18e02981a33b01c654cfbcc6cd93afc20c14e",
+    "eval_company_versions.py": "204c48f5c24861af6a757df94391c73b19ad3923b9e9c45516789184ed372f03",
+    "eval_strict.py": "35d594d8372473574dbd2fafa2268d43aed0ab5d317706d0f5a7faeeb5102d53",
+    "eval_final.py": "3d48cc5ca88c0d4a1880fb498a37b420759e7416bac7cc2a4078880bd054d9f8",
+    "answer_checks.py": "40aaed7b60786702920ed572c51b23df241179cd6e35cc809485b477f5728e04"
+  },
+  "versions": {
+    "v4": "f9cc4a4e93324746a949d6cb855f5e902e0eacb8",
+    "v5": "8689790905003a3cd7b626438dfc0b112aabb413",
+    "v6": "6c8a18d89485b472ab63dd24769d0b13483e45a3",
+    "v7": "93a45a3f8abb6ec5f35dfffd19034afb3e69ea72",
+    "v8": "f63f4457559377efe77240f38d446bb96804d5cc"
+  },
+  "version_trees": {
+    "v4": "ad774e0ed131a55096753e6525de62930a77c3e5eb3b62cb4e1b589b22c144f4",
+    "v5": "e8afdb1be0e2a3415164de3ee26621993dbd2d268b29bb50435e12b3c7a503ed",
+    "v6": "8bdb0ded04d552c5690a6e5b432dea61b2054e66dfce2c89f425e4cf6cf4c60d",
+    "v7": "747c4bd4cf57a39df512ede1eab31164f65e2980a46e4feef1ae56daf1beb58e",
+    "v8": "a3174c5fecb7bd462d4f7967eadb0de63e378c03a3f0235abaea08b3a334ab1b"
+  },
+  "runs": {
+    "v4": {
+      "date": "2026-12-13 23:31",
+      "strict": "283/300"
+    },
+    "v5": {
+      "date": "2026-12-13 23:35",
+      "strict": "283/300"
+    },
+    "v6": {
+      "date": "2026-12-13 23:55",
+      "strict": "273/300"
+    },
+    "v7": {
+      "date": "2026-12-14 00:17",
+      "strict": "276/300"
+    },
+    "v8": {
+      "date": "2026-12-14 00:36",
+      "strict": "279/300"
+    }
+  }
+}

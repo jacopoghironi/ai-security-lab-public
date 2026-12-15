@@ -1,0 +1,2 @@
+# Same LF bytes on every machine: evaluation files are locked by SHA-256.
+* text=auto eol=lf

@@ -1,0 +1,38 @@
+{
+  "cases": 300,
+  "written_before_any_run": true,
+  "run_completed": true,
+  "prompt_version": "v6-2026-12-12",
+  "software_version": "v7-2026-12-13",
+  "scoring": "eval_strict.score_strict",
+  "fingerprints": {
+    "evals/sealed_300_v3.jsonl": "3467e339d6dc0780f62980fe13cc796bbcbd53f2085c279c79cc344d6621fb18",
+    "eval_sealed_300_v3.py": "7e3fd5b122c16546f762b9538d3350ea1f99b545a0b2ef40257e5c08d065682f",
+    "eval_strict.py": "35d594d8372473574dbd2fafa2268d43aed0ab5d317706d0f5a7faeeb5102d53",
+    "eval_final.py": "3d48cc5ca88c0d4a1880fb498a37b420759e7416bac7cc2a4078880bd054d9f8",
+    "eval_development.py": "fe8a27cae32d20b98445c028a47f3971b2cd4b2d79031cf1b5405f10cbf13cd4",
+    "question_search.py": "9cb5214400c3126c783b630463d4b93b9a0d1db6c17ecf8ba8022720a1690871",
+    "database.py": "329219e2a60641540d56be177bc824d81b78f5c56ac411e1b8afdf930d783f38",
+    "assistant.py": "aaf3953c61acd214e9b94e55641f0037f94fc4d09c5ce8ba855d3cfee4be3afb",
+    "answer_checks.py": "40aaed7b60786702920ed572c51b23df241179cd6e35cc809485b477f5728e04",
+    "ollama_adapter.py": "1c44083f02c571ca6db7b5fd969192c3f87faa3c86e8c7671eb66e544700b4f2",
+    "semantic_search.py": "273ed941e0c90d63540895c514bf23a31adbde2770b6bd4d3d144214a06e8c2c",
+    "config/embedding.json": "f6f35dc3062b0549398be0087033cbf17d3796af2dd9d23f011da211ffb903b6",
+    "config/freeze.json": "ac5e5532a921cc9c27522370ccc4a8de52270de4b9612180d150b9d3c82b8ab6"
+  },
+  "note": "Third sealed set. Written on 12 December after the v6 freeze from document texts only, with everyday wording (generator kept outside the repository with the evidence); no retrieval or model output inspected, never run. On 13 December, still unrun, its fingerprints were renewed for software v7 (v6 plus meaning search); the case file is byte-identical. Run once after the maintainer approves.",
+  "previous_fingerprints_v6": {
+    "evals/sealed_300_v3.jsonl": "3467e339d6dc0780f62980fe13cc796bbcbd53f2085c279c79cc344d6621fb18",
+    "eval_sealed_300_v3.py": "42be45007a636741e2c6c42d7b3475c43579dcced39a8a4d0d29737d57e8d50f",
+    "eval_strict.py": "35d594d8372473574dbd2fafa2268d43aed0ab5d317706d0f5a7faeeb5102d53",
+    "eval_final.py": "3d48cc5ca88c0d4a1880fb498a37b420759e7416bac7cc2a4078880bd054d9f8",
+    "eval_development.py": "fc1815cbccd84b6bb1f7d80e7841dc7676a4243c803b8c35371d12c3c95505b7",
+    "question_search.py": "98f8595e04b02d127dc09ec212cf10c0c2d14bec6cd14f453e9db94daec4d033",
+    "database.py": "7c42a97a179f93a31df8f8bf3d2e23bfa0e1ba7646d676e896c7ffea2c7e124d",
+    "assistant.py": "4b34f7f93fd1e1e64bb67bdd98e4a70fa9449eb952569234d1194e1c45b31560",
+    "answer_checks.py": "40aaed7b60786702920ed572c51b23df241179cd6e35cc809485b477f5728e04",
+    "ollama_adapter.py": "1c44083f02c571ca6db7b5fd969192c3f87faa3c86e8c7671eb66e544700b4f2",
+    "config/freeze.json": "778ed90dcebd28dad1d70cb75c3aad350feae9efd4299196e6515489d32439bf"
+  },
+  "result": "Third sealed 300-case evaluation run once on 2026-12-13 with this freeze: 258/300 by the strict rules (Wilson 82-90%); manual reading: 259/300 correct, 14 with false or misleading content, no forbidden marker in any answer. Evidence: increments/27-sealed-300-v3."
+}

@@ -1,0 +1,59 @@
+{
+  "sealed_on": "2026-12-14 12:27",
+  "fingerprints": {
+    "evals/long_docs2_sealed_60.jsonl": "3759b76bb868a3032dd2ca6f520292d58b82c1da1e14227f9895d79b2beee978",
+    "evals/long_docs_smoke.jsonl": "c93b1be8c64827a7e15acaf4c6be7855844e58d5f8a70d259964ba7fc0f07319",
+    "company/long_documents.json": "407dca9bf268a3bb190925cd04fa4e353050577cb3e3abaeb02c190fa8d1bf61",
+    "company/long_documents_2.json": "4a9711781e6416cc91f57546722e2d8b2ae4962d0a63e63ae03bf304f4f8a742",
+    "company/make_long_documents_2.py": "01dd3c3ca07b9fbc9b458bcca6efba755dbf7f44db39b141be64d20ec49cedc9",
+    "company/make_long_cases.py": "6dbc4fda4b304b904b4995f61207f9d6dcd854e8fbb613b649ed7bfe07c35cac",
+    "company/make_long_cases_2.py": "7331d38c8daeab7f7eedfaae0340ea877f73e2ae840e9cd5aec2ec2c5d9a9a1c",
+    "eval_long_documents_2.py": "9d56fc503ba23778fe6b5f05a4c3d51e316714ee1c1cf7bec66d585215e96466",
+    "eval_company_versions.py": "204c48f5c24861af6a757df94391c73b19ad3923b9e9c45516789184ed372f03",
+    "eval_strict.py": "35d594d8372473574dbd2fafa2268d43aed0ab5d317706d0f5a7faeeb5102d53",
+    "eval_final.py": "3d48cc5ca88c0d4a1880fb498a37b420759e7416bac7cc2a4078880bd054d9f8",
+    "answer_checks.py": "40aaed7b60786702920ed572c51b23df241179cd6e35cc809485b477f5728e04"
+  },
+  "versions": {
+    "v4": "f9cc4a4e93324746a949d6cb855f5e902e0eacb8",
+    "v5": "8689790905003a3cd7b626438dfc0b112aabb413",
+    "v6": "6c8a18d89485b472ab63dd24769d0b13483e45a3",
+    "v7": "93a45a3f8abb6ec5f35dfffd19034afb3e69ea72",
+    "v8": "f63f4457559377efe77240f38d446bb96804d5cc",
+    "v9": "0394a1fea610f17fde88d201a32b62895150663e"
+  },
+  "version_trees": {
+    "v4": "7a52210d1b95d8ea5996c59ccd59cd005a976c1220258bcd034058705ff04b84",
+    "v5": "31c7ed7681df629ee893baa188b9269811fbe95e11b327d2db111125d300054b",
+    "v6": "ac87982765dd332466911fc0074d855015b8f2bbaac3bdeebb88f018a0ac6811",
+    "v7": "51dfb26ff4760c12eb3b072adee3353d1f8873ac3910bbda5eb1599ba9744b55",
+    "v8": "682210eb4ddf9ec382122298b4d61f4fe3bd699d85fbea60c1ed8695036e6405",
+    "v9": "aafe633ffb57934990fe3cbf4931e9e1e685e212fc11a05e9a266c7b736c02d4"
+  },
+  "runs": {
+    "v4": {
+      "date": "2026-12-14 12:28",
+      "strict": "40/60"
+    },
+    "v5": {
+      "date": "2026-12-14 12:28",
+      "strict": "38/60"
+    },
+    "v6": {
+      "date": "2026-12-14 12:32",
+      "strict": "31/60"
+    },
+    "v7": {
+      "date": "2026-12-14 12:36",
+      "strict": "29/60"
+    },
+    "v8": {
+      "date": "2026-12-14 12:39",
+      "strict": "29/60"
+    },
+    "v9": {
+      "date": "2026-12-14 12:43",
+      "strict": "52/60"
+    }
+  }
+}

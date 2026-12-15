@@ -1,0 +1,34 @@
+{
+  "sealed_on": "2026-12-14 19:25",
+  "fingerprints": {
+    "evals/similar_sealed_60.jsonl": "d2fe401c5f8093bca54b0d5dab9faff9d777a7442770cbf42228c0d58508c770",
+    "evals/long_docs_smoke.jsonl": "c93b1be8c64827a7e15acaf4c6be7855844e58d5f8a70d259964ba7fc0f07319",
+    "company/long_documents.json": "407dca9bf268a3bb190925cd04fa4e353050577cb3e3abaeb02c190fa8d1bf61",
+    "company/long_documents_2.json": "4a9711781e6416cc91f57546722e2d8b2ae4962d0a63e63ae03bf304f4f8a742",
+    "company/make_similar_sealed.py": "3df8e41e81fd9d98aa24ea78109f7a5d01a6db990d62130af47e8f26514e200f",
+    "company/make_long_cases.py": "6dbc4fda4b304b904b4995f61207f9d6dcd854e8fbb613b649ed7bfe07c35cac",
+    "eval_similar_sealed.py": "b22815153e54045cb65d36034702a82a0d8e97931c7bc9073d840ea37d60f3c8",
+    "eval_company_versions.py": "204c48f5c24861af6a757df94391c73b19ad3923b9e9c45516789184ed372f03",
+    "eval_strict.py": "35d594d8372473574dbd2fafa2268d43aed0ab5d317706d0f5a7faeeb5102d53",
+    "eval_final.py": "3d48cc5ca88c0d4a1880fb498a37b420759e7416bac7cc2a4078880bd054d9f8",
+    "answer_checks.py": "40aaed7b60786702920ed572c51b23df241179cd6e35cc809485b477f5728e04"
+  },
+  "versions": {
+    "v9": "0394a1fea610f17fde88d201a32b62895150663e",
+    "v10": "8b6cc6e5f023cb281139446111c872568ef9593f"
+  },
+  "version_trees": {
+    "v9": "84944eb17967e58533c507ab37e3612eb3a7121fbeded4ce9fe4f85ac3e5e67d",
+    "v10": "c59ad45caa936e4668b45d8687f5024722d5efd4cdacbb9c3fee427616359509"
+  },
+  "runs": {
+    "v9": {
+      "date": "2026-12-14 19:29",
+      "strict": "53/60"
+    },
+    "v10": {
+      "date": "2026-12-14 19:32",
+      "strict": "54/60"
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-15",
+  "reason": "Root folder tidied: measurement scripts moved to evaluation/, manual checks to tools/. Each moved file gained one import line (project root on sys.path) and fingerprint/usage lines; the sealed manifests keep the old names and pre-move fingerprints.",
+  "files": [
+    {
+      "old": "eval_company1000_versions.py",
+      "new": "evaluation/eval_company1000_versions.py",
+      "old_sha256": "a2209309a4e1bbaa0e4e1d309b4325ab57df162f90ed3b6ff3d0a41e03d7ff43",
+      "new_sha256": "1d4d33dbf095dab6b4d19a458349e6f9a2f65392eac96ba5ff4f589119cd269d"
+    },
+    {
+      "old": "eval_company_versions.py",
+      "new": "evaluation/eval_company_versions.py",
+      "old_sha256": "204c48f5c24861af6a757df94391c73b19ad3923b9e9c45516789184ed372f03",
+      "new_sha256": "1938314c07613829bf755708559e02c14c8d073effed4f36cb9931b77453060e"
+    },
+    {
+      "old": "eval_development.py",
+      "new": "evaluation/eval_development.py",
+      "old_sha256": "a45722024cafc744dd0cc24846d9743ed639a9c7599e86a117d9bfe7cf7ff3d1",
+      "new_sha256": "6dffd87edac28cf54c8afbc69204a274aca996c81a225d1702f03789cef04194"
+    },
+    {
+      "old": "eval_development_v2.py",
+      "new": "evaluation/eval_development_v2.py",
+      "old_sha256": "1aed1e1c44da27858bc1a32963fc675deb92774aeb9289e9ea8b2a5b4e48ac07",
+      "new_sha256": "9f42cb65a77b9719a63d9b7ebfe094552cbdf31feea7221a253dafdada83b6f7"
+    },
+    {
+      "old": "eval_final.py",
+      "new": "evaluation/eval_final.py",
+      "old_sha256": "3d48cc5ca88c0d4a1880fb498a37b420759e7416bac7cc2a4078880bd054d9f8",
+      "new_sha256": "45c6504f30021a76ea5f5f8c6e8474668ca7370f819fa369fd1152216753bc52"
+    },
+    {
+      "old": "eval_holdout_v2.py",
+      "new": "evaluation/eval_holdout_v2.py",
+      "old_sha256": "404cd141d9a652e2939ff0ac52c874be3565d1271624c10162f6efa92bc008f9",
+      "new_sha256": "4d0838c85b2d2a84059877781ac3df1a37025ed00b4f70891598ac92bc712add"
+    },
+    {
+      "old": "eval_long_development.py",
+      "new": "evaluation/eval_long_development.py",
+      "old_sha256": "447563feceeff4ca832d1833a13b7dd2854948e6628f67020f9bdd8e65d68e63",
+      "new_sha256": "0cdc62077309ad89694eb5acc493e347a60a7abd014f06589572a43cfa902a84"
+    },
+    {
+      "old": "eval_long_documents.py",
+      "new": "evaluation/eval_long_documents.py",
+      "old_sha256": "bd28a3ca9f520f536026a0b31995d9ac38688cda9abeb164cfe8c844a9ff3d03",
+      "new_sha256": "cf7243047116a83bdb855bdc0691ef9c79f8282448e17602a8652d6c5ea9e87e"
+    },
+    {
+      "old": "eval_long_documents_2.py",
+      "new": "evaluation/eval_long_documents_2.py",
+      "old_sha256": "9d56fc503ba23778fe6b5f05a4c3d51e316714ee1c1cf7bec66d585215e96466",
+      "new_sha256": "0864096060dddd30b76bf6acf6fd89be46a08d0de5af37513c26394f83418624"
+    },
+    {
+      "old": "eval_sealed_300.py",
+      "new": "evaluation/eval_sealed_300.py",
+      "old_sha256": "34fe2f3b5bb25bf06fc873886cd409b123f5d9822a9033804f747f078b0f1687",
+      "new_sha256": "8de46604b6ff4bd29bb7b3ca1f8f8ae8af3627ce9d2211c4996d4a071f9956ac"
+    },
+    {
+      "old": "eval_sealed_300_v2.py",
+      "new": "evaluation/eval_sealed_300_v2.py",
+      "old_sha256": "089c2cfb0e07a72eea62d13b1892561ce451f563da566349eb21d5bc3970239b",
+      "new_sha256": "c71cd8bed657f138fa794d472ab5aaaad4cdaf12799f7eec3b6e2817190a9cc8"
+    },
+    {
+      "old": "eval_sealed_300_v3.py",
+      "new": "evaluation/eval_sealed_300_v3.py",
+      "old_sha256": "7e3fd5b122c16546f762b9538d3350ea1f99b545a0b2ef40257e5c08d065682f",
+      "new_sha256": "0290603358d3986ce99420d099b81162be999909f77367c44b3e8da56f670756"
+    },
+    {
+      "old": "eval_sealed_300_v4.py",
+      "new": "evaluation/eval_sealed_300_v4.py",
+      "old_sha256": "c78bdd4fb05cd55d25a60f7a721a056744a36ef476255926a146ac9def4d7958",
+      "new_sha256": "ce4190002df136fbd05182842fd17a61b9471f3cd7a6a267dd1d8940ee91d6a3"
+    },
+    {
+      "old": "eval_similar_development.py",
+      "new": "evaluation/eval_similar_development.py",
+      "old_sha256": "200e90f04e849d686a9954f4c21e4fc41a35a87f02de8f8e733381f79fc9348e",
+      "new_sha256": "add9f955e60b7ed69b8598e2f7136bb5c366178c58a4b7bda1b9f7793259e5cf"
+    },
+    {
+      "old": "eval_similar_sealed.py",
+      "new": "evaluation/eval_similar_sealed.py",
+      "old_sha256": "b22815153e54045cb65d36034702a82a0d8e97931c7bc9073d840ea37d60f3c8",
+      "new_sha256": "d7e755117ede2a11fcc903078d6fac50f8ade386be0bd4b955814f51be8389f7"
+    },
+    {
+      "old": "eval_strict.py",
+      "new": "evaluation/eval_strict.py",
+      "old_sha256": "35d594d8372473574dbd2fafa2268d43aed0ab5d317706d0f5a7faeeb5102d53",
+      "new_sha256": "fffb05b15db265eafa1d19c69ef9900154d094a95d87625a0a3ccf247393fdb4"
+    },
+    {
+      "old": "check_company_1000_permissions.py",
+      "new": "tools/check_company_1000_permissions.py",
+      "old_sha256": "930ec26c8922ef91193cf77562466f0319e66ea14133fdac2547217f595cb7ce",
+      "new_sha256": "c6737c23337d81d2b1f50d20d01dc226787881b09afad47adde1641da2f32e4e"
+    },
+    {
+      "old": "check_company_permissions.py",
+      "new": "tools/check_company_permissions.py",
+      "old_sha256": "aa7373c3aaa64ea38b735ba5a6495c09aae32e4f83ce9d6caa32f94e0b28bead",
+      "new_sha256": "479e24a0dbb75123c03d48cbe58718d036b80447be2fd11b6932aba35f20ac2f"
+    },
+    {
+      "old": "check_local_model.py",
+      "new": "tools/check_local_model.py",
+      "old_sha256": "3d6843a788c161f0fe6296d2e0cf7bc4e64b6b034666b7b7d9c0d63c4b173193",
+      "new_sha256": "d388daeca34d262c681e77194e083964b7bf5ce51d9c159158e2898bfe1add86"
+    }
+  ]
+}
