@@ -32,7 +32,7 @@ Fatto significa implementato e verificato.
 - Dichiarazioni: scrivere "nei casi valutati", mai "mai" o "impossibile";
   test riusciti e citazioni valide non dimostrano sicurezza generale.
 - GitHub: commit locale, push sul privato e istantanea pubblica sono tre passi
-  diversi; il pubblico non contiene AGENTS.md e docs/STATE.md.
+  diversi; le note di lavoro interne restano solo nel privato.
 - Non creare copie concorrenti, non esporre servizi pubblici, non attivare spese.
 - Non inviare contenuti al modello prima della verifica dei permessi nel programma.
 - Budget: EUR 0. Nessuna fatturazione, carta, ricarica, prova a pagamento o
