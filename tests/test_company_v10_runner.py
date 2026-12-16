@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest import mock
@@ -18,6 +19,18 @@ import eval_company_versions as step1
 import eval_company1000_versions as step2
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def _commit_available():
+    """The v10 commit exists in the private development history, not in the public snapshot."""
+    git = os.environ.get('LAB_GIT') or shutil.which('git')
+    if not git:
+        return False
+    try:
+        return subprocess.run([git, 'cat-file', '-e', runner.COMMIT + '^{commit}'], cwd=ROOT,
+                              capture_output=True).returncode == 0
+    except OSError:
+        return False
 
 
 class CompanyV10RunnerTests(unittest.TestCase):
@@ -33,7 +46,7 @@ class CompanyV10RunnerTests(unittest.TestCase):
             manifest = json.loads(runner.COMPANIES[company]['manifest'].read_text(encoding='utf-8'))
             self.assertEqual(runner.fingerprints(company), manifest['fingerprints'], company)
 
-    @unittest.skipUnless(os.environ.get('LAB_GIT') or shutil.which('git'), 'needs git (set LAB_GIT)')
+    @unittest.skipUnless(_commit_available(), 'needs git and the v10 commit (private history only)')
     def test_prepared_copy_differs_from_the_commit_only_in_the_data(self):
         with tempfile.TemporaryDirectory() as work:
             code = runner.prepare('100', work)
