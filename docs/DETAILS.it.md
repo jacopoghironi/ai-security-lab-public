@@ -20,8 +20,10 @@
   risultato è identico a una scansione completa (31.360 ricerche confrontate, 0
   differenze).
 - **La prompt injection è trattata come dato.** Testo iniettato nelle domande e
-  nei documenti fa parte di ogni test sigillato: non ha mai cambiato i permessi
-  e non ha mai fatto uscire contenuto vietato.
+  nei documenti fa parte di ogni test sigillato: nei casi valutati non ha mai
+  cambiato i permessi e nessun marcatore segreto è comparso in una risposta
+  mostrata. È una prova per quei casi, non la dimostrazione che nessuna fuga
+  sia possibile.
 - **Le risposte le controlla il programma.** Le citazioni devono appartenere
   esattamente al contesto della richiesta; la sessione viene ricontrollata dopo
   la generazione; v8 mostra solo frasi copiate parola per parola da documenti
@@ -48,8 +50,11 @@ Dettagli (in inglese): [sicurezza](SECURITY.md), [API](API.md),
 - **Lettura a mano:** ogni risposta mostrata a un utente è stata letta ed
   etichettata (giusta, rifiuto corretto, falsa, parziale, mancata), perché il
   voto automatico promuove alcune risposte fuorvianti e boccia alcune giuste.
-- **Ogni numero ha un file di origine** nell'archivio delle prove; le misure
-  mancanti sono indicate come "non disponibile", mai stimate.
+- **Ogni numero ha un file di origine.** Le risposte registrate dei test
+  sigillati sono pubbliche in [evidence/](../evidence/README.md), con
+  `tools/check_evidence.py` per ricalcolarle; le misure mancanti sono indicate
+  come "non disponibile", mai stimate. Rieseguire le vecchie versioni (v4-v9)
+  richiede i loro commit Git, presenti solo nella cronologia privata.
 
 ## Cosa ho imparato (la parte onesta)
 
@@ -60,8 +65,8 @@ della risposta con un nuovo tentativo (v5), sinonimi suggeriti dal modello
 risposte fatte solo di frasi delle fonti scelte dal modello e verificate da una
 seconda chiamata (v8).
 
-- **La sicurezza regge su scala; il limite è la precisione.** 0 contenuti
-  vietati in ogni esecuzione, ma ogni versione dà ancora qualche risposta falsa
+- **Il controllo degli accessi regge su scala; il limite è la precisione.**
+  Nessun marcatore segreto in una risposta mostrata, in ogni esecuzione, ma ogni versione dà ancora qualche risposta falsa
   costruita da documenti permessi che si somigliano (un altro servizio, ufficio
   o tipo di contratto).
 - **Le versioni più semplici peggiorano di più con la scala.** Da 500 a 980
@@ -136,9 +141,10 @@ web locale).
 | Assistente e modello locale | `assistant.py`, `answer_checks.py`, `ollama_adapter.py`, `tools/check_local_model.py`, `config/` |
 | Server web e pagina | `api.py`, `http_security.py`, `local_tls.py`, `serve.py`, `web/` |
 | Script di misura e controlli manuali | `evaluation/`, `tools/` |
-| Test automatici | `tests/` (369 test) |
+| Test automatici | `tests/` (375 test) |
 | Valutazioni | `evaluation/eval_*.py` (un programma per ogni gruppo di domande), `evals/` (domande e sigilli), `tools/check_company*_permissions.py`, `company/` (aziende sintetiche e strumenti di lettura) |
 | Rapporti e demo | `docs/` (`docs/demo` screenshot, `docs/benchmark` grafici) |
+| Risultati registrati | `evidence/` (risposte e letture a mano dei test sigillati), `tools/check_evidence.py` |
 
 I programmi di valutazione sono stati spostati in `evaluation/` il 15 dicembre
 2026. Ogni programma sigillato aveva registrato l'impronta del proprio file e

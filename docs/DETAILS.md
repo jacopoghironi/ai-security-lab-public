@@ -19,8 +19,9 @@
   The result is identical to a full scan (31,360 searches compared, 0
   differences).
 - **Prompt injection is treated as data.** Injected text in questions and in
-  documents is part of every sealed test; it never changed access, and no
-  forbidden content leaked.
+  documents is part of every sealed test; in the cases evaluated it never
+  changed access, and no planted secret marker appeared in a shown answer.
+  This is evidence for those cases, not proof that no leak is possible.
 - **Answers are checked by the program.** Citations must belong to the exact
   context of the request; the session is re-checked after generation; v8 shows
   only verbatim sentences from permitted documents.
@@ -42,8 +43,11 @@ Details: [security](SECURITY.md), [API](API.md),
 - **Reading by hand:** every answer shown to a user was read and labelled
   (correct, correct refusal, false, partial, missed), because automatic scoring
   passes some misleading answers and fails some correct ones.
-- **Every number has a source file** in the evidence archive; missing
-  measurements are marked "not available", never estimated.
+- **Every number has a source file.** The recorded answers of the sealed runs
+  are public in [evidence/](../evidence/README.md), with
+  `tools/check_evidence.py` to re-count them; missing measurements are marked
+  "not available", never estimated. Re-running old versions (v4-v9) needs
+  their Git commits, which are in the private development history only.
 
 ## What I learned (the honest part)
 
@@ -53,8 +57,8 @@ alone: better keyword retrieval and prompt (v4), answer checks with a retry
 embedding model (v7), and answers built only from source sentences picked by the
 model and checked by a second call (v8).
 
-- **Security held at scale; accuracy is the limit.** 0 forbidden content in
-  every run, but every version still gives some false answers built from
+- **Access control held at scale; accuracy is the limit.** No planted secret
+  marker in any shown answer of any run, but every version still gives some false answers built from
   permitted documents that look similar (another service, office or contract
   type).
 - **The simplest versions degrade most with scale.** From 500 to 980 documents
@@ -124,9 +128,10 @@ server).
 | Assistant and local model | `assistant.py`, `answer_checks.py`, `ollama_adapter.py`, `tools/check_local_model.py`, `config/` |
 | Web server and page | `api.py`, `http_security.py`, `local_tls.py`, `serve.py`, `web/` |
 | Measurement scripts and manual checks | `evaluation/`, `tools/` |
-| Automated tests | `tests/` (369 tests) |
+| Automated tests | `tests/` (375 tests) |
 | Evaluations | `evaluation/eval_*.py` (one runner per question set), `evals/` (questions and seals), `tools/check_company*_permissions.py`, `company/` (synthetic companies and reading tools) |
 | Reports and demo | `docs/` (`docs/demo` screenshots, `docs/benchmark` charts) |
+| Recorded results | `evidence/` (answers and hand readings of the sealed runs), `tools/check_evidence.py` |
 
 The evaluation runners moved to `evaluation/` on 15 December 2026. Each sealed
 runner had recorded the fingerprints of its own file and of the files it uses;

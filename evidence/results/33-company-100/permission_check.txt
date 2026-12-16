@@ -1,0 +1,3 @@
+﻿Question search: 50000 user-document pairs, 14168 permitted documents found, 484.0 s (9.68 ms per question)
+HTTPS application: 3000 reads and 3000 searches for 6 users, 16.8 s
+Wrong results: 0

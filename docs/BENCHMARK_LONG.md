@@ -121,14 +121,14 @@ documenti presenti insieme.
   (`company/make_long_cases_2.py`); programma `evaluation/eval_long_documents_2.py`; test
   `tests/test_long_documents_2.py` (scritti prima e falliti prima dei dati);
   domande di sviluppo `evals/development_v7_long.jsonl`
-  (`evaluation/eval_long_development.py`). Prove: `increments/36-long-excerpts`
-  (`long-docs2/runs/v4..v9`, `reading_sheet.md`, `hand_labels.md`).
+  (`evaluation/eval_long_development.py`). Prove pubbliche: `evidence/results/36-long-excerpts/long-docs2`
+  (`runs/v4..v9`, `reading_sheet.md`, `hand_labels.md`).
 - Documenti: `company/long_documents.json`; domande e sigillo:
   `evals/long_docs_sealed_60.jsonl`, `evals/long_docs_sealed_60_manifest.json`
   (scritte con `company/make_long_cases.py`, sigillate prima delle esecuzioni,
   ogni versione eseguita una volta: il programma rifiuta una seconda
   esecuzione); programma: `evaluation/eval_long_documents.py`; test di struttura:
   `tests/test_long_documents.py` (scritti prima e falliti prima dei dati).
-- Risposte, voti e lettura a mano: archivio delle prove,
-  `increments/35-hr-readability/long-docs` (`runs/v4..v8`, `reading_sheet.md`,
+- Risposte, voti e lettura a mano (pubblici):
+  `evidence/results/35-hr-readability/long-docs` (`runs/v4..v8`, `reading_sheet.md`,
   `hand_labels.md`, `excerpt_check.txt`).

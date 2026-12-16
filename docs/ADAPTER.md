@@ -75,10 +75,15 @@ close to the deadline). Live abstention was not observed: with the current
 lexical search, questions either retrieve matching text or nothing.
 
 Limits: a valid JSON answer with valid IDs is still not proof of correctness or
-support by the cited text; no prompt-injection or quality evaluation has been
-run yet (next: 15 development cases, then frozen prompt/config, then holdout).
-Ollama itself listens on loopback without authentication: any local process can
-call it. Prompt and settings are not frozen yet.
+support by the cited text. Ollama itself listens on loopback without
+authentication: any local process can call it.
+
+Update (15 December 2026): the paragraph above describes 12 December. Since
+then prompt and options were frozen per version in `config/freeze.json` (current
+version v10), and quality and prompt-injection resistance were measured on
+sealed question sets (reports in `docs/BENCHMARK*.md`, recorded answers in
+`evidence/`). The note inside `config/local_model.json` still says "not frozen":
+that file is fingerprinted by the seals, so it is left unchanged.
 
 ## Simulated adapter (increment 9)
 

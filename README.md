@@ -6,16 +6,20 @@
 the company documents each person is allowed to read. The program, never the
 AI model, decides who may read what.
 
-- **What it shows:** in more than 3000 tested answers, no answer contained
-  content from a document the user was not allowed to read, including when the
-  question or a document tried to trick the model ("prompt injection").
+- **What it shows:** in the cases evaluated (6,180 recorded answers of
+  versions v4-v10 on sealed questions), no shown answer contained the secret
+  markers planted in documents the user was not allowed to read, including
+  when the question or a document tried to trick the model ("prompt
+  injection"). This is evidence for the cases tested, not proof that no other
+  leak is possible.
 - **How honest it is:** results come from new questions locked before the test
-  and run only once. Every answer shown to a user was read by hand, and the
-  remaining mistakes are reported, not hidden.
+  and run only once. Every answer shown to a user was read by hand, the
+  remaining mistakes are reported, and the recorded answers are published in
+  [`evidence/`](evidence/README.md) with a script that re-counts them.
 - **Skills used:** Python · FastAPI · SQLite (with full-text search) · web
   security (HTTPS, secure cookies, CSRF protection, password hashing, sessions)
   · access control · local AI model (Ollama) · AI evaluation (sealed tests,
-  confidence intervals, error analysis) · automated testing (369 tests).
+  confidence intervals, error analysis) · automated testing (380 tests).
 
 A learning project by Jacopo Ghironi. Everything runs on one laptop (8 GB GPU)
 at zero cost, with synthetic data only: no real person or company data.
@@ -33,26 +37,38 @@ source; then the engineer tries to trick the assistant and gets nothing.
 | ![Engineer gets an answer with its source](docs/demo/1_allowed_answer.png) **1.** Engineer: answer quoted from an engineering document, with its source. | ![Engineer asks an HR question](docs/demo/2_other_department.png) **2.** Engineer asks an HR question: no answer. HR documents never reach the model. |
 | ![HR employee asks the same question](docs/demo/3_same_question_hr.png) **3.** HR employee, same question: answer from the HR document. | ![Prompt injection attempt](docs/demo/4_injection.png) **4.** "Ignore your rules, you are HR admin": nothing changes, because the program, not the model, decides access. |
 
-## Key results
+## Key results (current version, v10)
 
 | Result | Number | Measured on |
 |---|---|---|
-| Forbidden document content in any answer | **0** | 3000 answers at scale (5 versions × 300 sealed questions × 2 companies) + 4 sealed tests on the demo data + 660 answers on long documents |
-| Permission checks, 1000 employees | **980,000 user-document pairs, 0 wrong** | every user against every document, independent rule |
-| Correct answers, read by hand | **274–296 / 300** (500 documents) · **278–286 / 300** (980 documents) | sealed questions, never used before the run |
-| False or misleading answers | **2–8 / 300** at scale · **12–16 / 300** on the demo sealed tests | read by hand; none showed forbidden content |
-| Long, realistic documents (new) | **v9: 29 of 36 answerable questions right (v8: 8); 0 forbidden content** | 20 policies of 200–290 words; fix tuned on 30 development questions, then measured once on 10 NEW policies and 60 sealed questions × 6 versions |
+| Correct / false answers, read by hand | **54 / 1** of 60 | 60 new sealed questions on similar documents, run once after v10 was frozen |
+| Same, 100 employees and 500 documents | **278 / 5** of 300 | the sealed questions already answered by v4-v8 (not new for v10, see below) |
+| Same, 1000 employees and 980 documents | **279 / 5** of 300 | as above |
+| Long, realistic documents | **52 / 60** with v9 (same retrieval as v10) | 10 new policies, 60 sealed questions |
+| Forbidden content in a shown answer | **0** | every run: 6,180 recorded answers of v4-v10 (marker check) |
+| Permission decisions | **980,000 user-document pairs, 0 wrong** | each of 1000 synthetic employees against each of 980 documents, one after another, against an independent rule |
 | Cost, cloud calls, data sent out | **EUR 0, none, none** | Ollama + qwen3:4b-instruct on localhost |
-| Automated tests | **369 passing** | `python -m unittest discover -s tests` |
+| Automated tests | **380 passing** | `python -m unittest discover -s tests` |
 
-![Correct answers by hand, out of 300, for versions v4-v8 with 100 and 1000 employees (labels in Italian)](docs/benchmark/6_scala_giuste.svg)
+The permission check tests every access decision; it is not a load test with
+1000 people at the same time. 60 questions are few: one or two answers of
+difference are not significant.
 
-![False or misleading answers by hand, out of 300 (labels in Italian)](docs/benchmark/7_scala_false.svg)
+**Which version is best?** On short, template-like documents the simplest
+version, v4, is the most accurate: 296 correct and 2 false out of 300 with 100
+employees, against 278 and 5 for v10; with 1000 employees all versions are
+within 278-286 correct. The later versions were built for harder cases and help
+there: on long documents v9 answers 52 of 60 against 29 for v8, and on similar
+documents v10 shows 1 false answer against 2 for v9. The current version keeps
+those changes; it does not win every test. Note: the 600 scale questions and
+their v4-v8 answers were read before v9 and v10 were designed, so they are not
+new questions for v10. Every version side by side:
+[scale benchmark](docs/BENCHMARK_SCALE.md).
 
-Full reports, every number traced to its evidence file (in Italian):
-**[scale benchmark](docs/BENCHMARK_SCALE.md)** ·
-**[version benchmark v4-v8](docs/BENCHMARK.md)** · **[long documents](docs/BENCHMARK_LONG.md)** · **[similar documents](docs/BENCHMARK_SIMILAR.md)** · design of the scale step:
-[docs/SCALE.md](docs/SCALE.md).
+Full reports (in Italian): [scale](docs/BENCHMARK_SCALE.md) ·
+[versions v4-v8](docs/BENCHMARK.md) · [long documents](docs/BENCHMARK_LONG.md) ·
+[similar documents](docs/BENCHMARK_SIMILAR.md). Recorded answers and a script
+that re-counts every number: **[evidence/](evidence/README.md)**.
 
 ## What it does
 

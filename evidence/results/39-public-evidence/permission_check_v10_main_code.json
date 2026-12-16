@@ -1,0 +1,16 @@
+{
+  "users": 1000,
+  "documents": 980,
+  "title_lists": 1000,
+  "title_lists_seconds": 0.5,
+  "reads": 980000,
+  "reads_granted": 208165,
+  "reads_seconds": 39.4,
+  "question_searches": 31360,
+  "users_searched": 32,
+  "index_vs_scan_differences": 0,
+  "average_ms_index": 2.62,
+  "average_ms_scan": 13.46,
+  "wrong": 0,
+  "wrong_examples": []
+}

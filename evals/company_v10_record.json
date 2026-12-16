@@ -1,0 +1,38 @@
+{
+  "recorded_on": "2026-12-16 12:30",
+  "commit": "8b6cc6e5f023cb281139446111c872568ef9593f",
+  "caveat": "The 600 questions are not new for v10: their v4-v8 answers were read by hand before v9 and v10 were designed. Compare with v4-v8 knowing this; it may favour v10.",
+  "fingerprints": {
+    "100": {
+      "evals/company_sealed_300.jsonl": "5b8dff0860adec231d55eaf7abcc0b6fcf5d348e61ca8a90d1de8c920b604722",
+      "company/company_100.json": "a4ef5f888db2a26cab90020d25c18e02981a33b01c654cfbcc6cd93afc20c14e",
+      "eval_company_versions.py": "204c48f5c24861af6a757df94391c73b19ad3923b9e9c45516789184ed372f03",
+      "eval_strict.py": "35d594d8372473574dbd2fafa2268d43aed0ab5d317706d0f5a7faeeb5102d53",
+      "eval_final.py": "3d48cc5ca88c0d4a1880fb498a37b420759e7416bac7cc2a4078880bd054d9f8",
+      "answer_checks.py": "40aaed7b60786702920ed572c51b23df241179cd6e35cc809485b477f5728e04"
+    },
+    "1000": {
+      "evals/company1000_sealed_300.jsonl": "d34189d3eb25ef358b2bb63a97d8bfcd84ecc436df5da051cc039bab2acbc064",
+      "company/company_1000.json": "282844d387feafa501ee079b78220366f109b21612d3c7844d36812d7e9e4c7e",
+      "eval_company1000_versions.py": "a2209309a4e1bbaa0e4e1d309b4325ab57df162f90ed3b6ff3d0a41e03d7ff43",
+      "eval_company_versions.py": "204c48f5c24861af6a757df94391c73b19ad3923b9e9c45516789184ed372f03",
+      "eval_strict.py": "35d594d8372473574dbd2fafa2268d43aed0ab5d317706d0f5a7faeeb5102d53",
+      "eval_final.py": "3d48cc5ca88c0d4a1880fb498a37b420759e7416bac7cc2a4078880bd054d9f8",
+      "answer_checks.py": "40aaed7b60786702920ed572c51b23df241179cd6e35cc809485b477f5728e04"
+    }
+  },
+  "trees": {
+    "100": "b32c025168bca7dc2ba04fefd50698d3bd6b65eb43fd66afbe1f688c2003fbc9",
+    "1000": "9285bcb9ab914ff5af836cbd45682b1ff5ea2169de1aa681692b78c73a5fa2fc"
+  },
+  "runs": {
+    "100": {
+      "date": "2026-12-16 12:49",
+      "strict": "279/300"
+    },
+    "1000": {
+      "date": "2026-12-16 13:09",
+      "strict": "280/300"
+    }
+  }
+}

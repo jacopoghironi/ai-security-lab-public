@@ -196,8 +196,10 @@ Costo: zero euro, tutto in locale.
 
 ## Da dove vengono i numeri
 
-Tutti i file sono nella cartella delle evidenze `increments/`, fuori dal
-repository. Voto severo, chiamate al modello: file `*summary.json`. Secondi
+I file dei quattro test sigillati e del confronto sulle stesse domande sono
+pubblicati in `evidence/results/<cartella>/` (vedi
+[evidence/README.md](../evidence/README.md)); le esecuzioni di sviluppo restano
+nell'archivio privato `increments/`. Voto severo, chiamate al modello: file `*summary.json`. Secondi
 medi e massimi: media del campo `seconds` nei file `*results*.jsonl`. Giuste e
 false a mano: file `FULL_READING.md` o `REVIEW.md`.
 

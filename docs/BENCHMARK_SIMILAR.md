@@ -54,5 +54,5 @@ alternative suggerite dal modello. Non contano parole come "long", "often" o
 - Programma: `evaluation/eval_similar_sealed.py`, che rifiuta una seconda esecuzione.
 - Test: `tests/test_similar_cases.py` e `tests/test_reliability.py`, scritti
   prima del codice.
-- Risposte e lettura a mano: `increments/37-similar-documents`, nell'archivio
-  delle prove (non pubblicato).
+- Risposte e lettura a mano: `evidence/results/37-similar-documents/sealed`
+  (pubblico); le esecuzioni di sviluppo restano nell'archivio privato.
