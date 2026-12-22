@@ -65,6 +65,22 @@ their v4-v8 answers were read before v9 and v10 were designed, so they are not
 new questions for v10. Every version side by side:
 [scale benchmark](docs/BENCHMARK_SCALE.md).
 
+**Which version is fastest?** The same 300 questions on the same laptop (100
+employees, 500 documents):
+
+| Version | Correct / false, read by hand | Average seconds per question | Model calls |
+|---|---|---|---|
+| v4 | 296 / 2 | 0.58 | 246 |
+| v5 | 293 / 3 | 0.83 | 454 |
+| v6 | 274 / 8 | 3.93 | 809 |
+| v7 | 278 / 6 | 4.17 | 848 |
+| v8 | 279 / 3 | 3.51 | 885 |
+| v10 | 278 / 5 | 3.41 | 884 |
+
+v8 is 6 times slower than v4. The jump comes with v6: compared with v5 it makes
+1.8 times as many model calls and takes almost 5 times as long. On these short
+documents the extra work did not make the answers more accurate.
+
 Full reports (in Italian): [scale](docs/BENCHMARK_SCALE.md) ·
 [versions v4-v8](docs/BENCHMARK.md) · [long documents](docs/BENCHMARK_LONG.md) ·
 [similar documents](docs/BENCHMARK_SIMILAR.md). Recorded answers and a script
@@ -135,5 +151,4 @@ Linux paths have not been verified.
 
 License: [MIT](LICENSE). The documents and data are invented and for learning only.
 
-The code was developed with AI assistance and reviewed, tested and explained
-increment by increment by the author.
+The code was generated with AI (Claude) and then reviewed by the author.

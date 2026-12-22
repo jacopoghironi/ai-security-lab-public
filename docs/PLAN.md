@@ -1,7 +1,7 @@
 # Piano generale AI Security Lab
 
 Aggiornato il 15 dicembre 2026. Questa e la lista principale delle priorita.
-Tutte le attivita 1-18 sono fatte; la tabella resta come storia dei passi.
+Tutte le attivita 1-19 sono fatte; la tabella resta come storia dei passi.
 A ogni incremento aggiornare stato, prove, lavoro rimanente e prossimo passo.
 Fatto significa implementato e verificato.
 
@@ -25,6 +25,7 @@ Fatto significa implementato e verificato.
 | 16 | Ordine della cartella principale e pulizia del pubblico (15 dic) | Fatto | 19 script spostati: misure in evaluation/, controlli manuali in tools/. Ogni file spostato ha una riga in più (cartella del progetto nel percorso); i sigilli conservano i nomi e le impronte originali, e evals/relocations.json registra per ogni file impronta prima e dopo lo spostamento: se un file spostato cambia ancora, il sigillo si rompe (tests/test_relocations.py). Suite 369 OK. Pubblico ricreato come un solo commit pulito |
 | 17 | Dichiarazioni precise e risultati verificabili (15 dic, dopo una revisione esterna) | Fatto, solo locale | Dichiarazioni di sicurezza riscritte come "nei casi valutati" (README, DETAILS); risultati della versione attuale v10 prima del confronto storico; chiarito che 980.000 controlli dei permessi non sono una prova di carico con 1000 utenti contemporanei. Archivio pubblico evidence/ (76 file di risultato dei test sigillati, 6,5 MB, controllo automatico dei dati personali) e tools/check_evidence.py che ricalcola i numeri; test scritti prima e rossi (tests/test_evidence.py, 6 test). Controllo dei permessi a 1000 dipendenti rieseguito sul codice v10. PRIVACY.md, ADAPTER.md e questo piano allineati allo stato reale. Prove: increments/39-public-evidence. Push solo con OK |
 | 18 | v10 sulle stesse 300 + 300 domande di scala (16 dic, approvato) | Fatto, solo locale | Programma separato evaluation/eval_company_v10.py (i sigilli di v4-v8 restano intatti), impostazione registrata prima dell'esecuzione, una sola esecuzione per azienda. A mano: 100 dipendenti 278 giuste / 5 false (v4 296/2, v8 279/3); 1000 dipendenti 279/5 (v8 278/6); 0 marcatori. 597 risposte su 600 identiche a v8/v7. Domande non nuove per v10 (dichiarato prima). README: risultati v10 e v4 indicata come la più precisa sui documenti brevi; tabella completa in BENCHMARK_SCALE.md. Suite 380. Prove: increments/40-v10-scale e evidence/results/40-v10-scale |
+| 19 | Tempi per versione nei README (22 dic) | Fatto | Tabella con secondi medi per domanda e chiamate al modello di v4-v8 e v10 (100 dipendenti, 300 domande) nei due README; frase finale: codice generato con l'AI e ricontrollato dall'autore. Tempi e chiamate ricalcolati da evidence/results, giuste e false da tools/check_evidence.py: tutti uguali alla tabella. Nessuna nuova esecuzione del modello, nessun codice cambiato. Suite 380 |
 
 ## Attivita trasversali
 

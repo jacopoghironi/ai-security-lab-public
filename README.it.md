@@ -68,6 +68,22 @@ test. Nota: le 600 domande di scala e le risposte di v4-v8 erano già state lett
 prima di costruire v9 e v10, quindi per la v10 non sono domande nuove. Tutte le
 versioni a confronto: [benchmark di scala](docs/BENCHMARK_SCALE.md).
 
+**Qual è la versione più veloce?** Le stesse 300 domande sullo stesso portatile
+(100 dipendenti, 500 documenti):
+
+| Versione | Giuste / false, lette a mano | Secondi medi per domanda | Chiamate al modello |
+|---|---|---|---|
+| v4 | 296 / 2 | 0,58 | 246 |
+| v5 | 293 / 3 | 0,83 | 454 |
+| v6 | 274 / 8 | 3,93 | 809 |
+| v7 | 278 / 6 | 4,17 | 848 |
+| v8 | 279 / 3 | 3,51 | 885 |
+| v10 | 278 / 5 | 3,41 | 884 |
+
+La v8 è 6 volte più lenta della v4. Il salto arriva con la v6: rispetto alla v5
+fa 1,8 volte le chiamate al modello e impiega quasi 5 volte il tempo. Su questi
+documenti brevi il lavoro in più non ha reso le risposte più precise.
+
 Rapporti completi: [scala](docs/BENCHMARK_SCALE.md) ·
 [versioni v4-v8](docs/BENCHMARK.md) · [documenti lunghi](docs/BENCHMARK_LONG.md) ·
 [documenti simili](docs/BENCHMARK_SIMILAR.md). Risposte registrate e uno script
@@ -143,5 +159,4 @@ I percorsi Linux non sono stati verificati.
 
 Licenza: [MIT](LICENSE). Documenti e dati sono inventati e servono solo per imparare.
 
-Il codice è stato sviluppato con l'assistenza di strumenti AI e rivisto,
-testato e spiegato passo per passo dall'autore.
+Il codice è stato generato con l'AI (Claude) e poi ricontrollato dall'autore.
